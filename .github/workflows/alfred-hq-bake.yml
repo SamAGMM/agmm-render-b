@@ -211,7 +211,7 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/art"; cd ~/b/out
           if [ "$NP" -gt 1 ]; then
             grep -q "^PART $ROOM $PART/$NP " "$L"
-            mv "$ROOM.part$PART.npy" "$GITHUB_WORKSPACE/art/"
+            mv "$ROOM.part$PART.npy" "$ROOM.part$PART.cov.npy" "$GITHUB_WORKSPACE/art/"
             [ "$PART" = 0 ] && { grep -q "^DONE $ROOM " "$L"; cp "$ROOM.glb" "$ROOM.json" "$GITHUB_WORKSPACE/art/"; }
           else
             grep -q "^DONE $ROOM " "$L"
