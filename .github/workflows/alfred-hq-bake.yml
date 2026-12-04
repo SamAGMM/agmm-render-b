@@ -18,6 +18,7 @@ on:
       device: { description: 'AUTO (CPU on Linux, METAL on macOS) | CPU | METAL', required: false, default: AUTO }
       draft: { description: '1 = DRAFT (half size, 16 samples)', required: false, default: '0' }
       split: { description: 'auto (about 4 min of bake per runner) | 1 (one runner per room) | N', required: false, default: auto }
+      seed: { description: 'blank, or a number added to every Cycles seed (noise tests only)', required: false, default: '' }
 permissions:
   contents: read
   actions: read
@@ -200,6 +201,7 @@ jobs:
       - name: Bake ${{ matrix.item.room }} part ${{ matrix.item.part }} of ${{ matrix.item.n }} on ${{ matrix.item.runner }} (${{ matrix.item.device }})
         env:
           DRAFT_IN: ${{ inputs.draft }}
+          BAKE_SEED: ${{ inputs.seed }}
         run: |
           set -euo pipefail
           [ "$DRAFT_IN" = 1 ] && export DRAFT=1 || unset DRAFT
